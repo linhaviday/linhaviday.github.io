@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r星网站加速_R星平台网络加速_R星网站加速工具</title>
+<meta name="description" content="r星网站加速专注R星平台访问优化，提供r星网站加速方案、线路测评与使用指南，减少登录与更新等待，提升R星平台网络稳定性。">
+<meta name="keywords" content="r星网站加速,R星平台网络加速,R星网站加速工具">
+<meta property="og:title" content="r星网站加速_R星平台网络加速_R星网站加速工具">
+<meta property="og:description" content="r星网站加速专注R星平台访问优化，提供线路测评与使用指南。">
+<link rel="canonical" href="https://www.rxing-site-accelerate.cn/">
+<style>
+:root{
+  --brand:#2f5df0;
+  --brand-dark:#1f3fb8;
+  --accent:#12b3a6;
+  --ink:#1b2233;
+  --muted:#5d6883;
+  --line:#e3e8f4;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --warn:#ef8b1f;
+  --radius:1rem;
+  --shadow:0 10px 30px rgba(31,63,184,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;border-radius:.6rem}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.35rem}
+.button:hover,.button:focus{filter:brightness(1.06)}
+.button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;}
+.button:hover,.button:focus{transform:translateY(-2px)}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 1.15rem}
+
+/* top */
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.6rem;top:.6rem}
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:1rem;min-height:4.2rem;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:800;color:var(--brand);letter-spacing:.02em;white-space:nowrap}
+.logo span{color:var(--accent)}
+.nav-wrap{margin-left:auto;display:flex;align-items:center;gap:.4rem}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:.5rem;
+  padding:.5rem .85rem;font-size:.95rem;cursor:pointer;
+}
+.nav-list{display:flex;gap:.15rem;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.45rem .7rem;border-radius:.5rem;color:var(--ink);
+  font-size:.96rem;font-weight:500;
+}
+.nav-list a:hover,.nav-list a:focus{background:#eef2ff;color:var(--brand);text-decoration:none}
+.nav-list a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 520px at 80% -10%,#dbe6ff 0%,transparent 60%),linear-gradient(175deg,#f9fbff 0%,#eef3fe 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-in{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;
+  padding:3.4rem 0 3.8rem;
+}
+.hero-badge{
+  display:inline-block;background:#e4ecff;color:var(--brand-dark);
+  font-size:.83rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;margin-bottom:.9rem;
+}
+h1{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 .9rem;letter-spacing:.01em}
+.hero p.lead{font-size:1.06rem;color:var(--muted);margin:0 0 1.5rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.button{display:inline-block;padding:.75rem 1.4rem;border-radius:.6rem;font-weight:700;font-size:1rem;border:0;cursor:pointer}
+.button.primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,93,240,.28)}
+.button.ghost{background:#fff;color:var(--brand-dark);border:1px solid #c9d6ff}
+.hero-figure{position:relative}
+.hero-figure img{box-shadow:var(--shadow);border-radius:1rem}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.7rem;flex-wrap:wrap}
+.hero-stats div{font-size:.88rem;color:var(--muted)}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--brand-dark)}
+
+/* sections */
+section{padding:3.2rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .5rem}
+.section-head p{color:var(--muted);margin:0}
+.card-grid{display:grid;gap:1.2rem}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 4px 14px rgba(20,35,90,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d4ff}
+.card h3{margin:.7rem 0 .45rem;font-size:1.12rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card .tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand-dark);background:#e9efff;border-radius:999px;padding:.15rem .65rem}
+.card-icon{width:2.6rem;height:2.6rem;border-radius:.75rem;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+
+/* filter */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{
+  border:1px solid #c9d6ff;background:#fff;color:var(--brand-dark);
+  padding:.4rem .95rem;border-radius:999px;font-size:.9rem;cursor:pointer;font-weight:600;
+  transition:background-color .18s ease,color .18s ease;
+}
+.chip:hover{background:#eef2ff}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.plan-card{display:flex;flex-direction:column;gap:.5rem}
+.plan-card .price{font-size:1.5rem;font-weight:800;color:var(--brand-dark)}
+.plan-card ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.like-row{display:flex;gap:.6rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.3rem .8rem;font-size:.86rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .18s ease;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:#e9f6f4;border-color:var(--accent);color:#0a8d82;font-weight:700}
+.mini-btn.saved{background:#fff4e3;border-color:var(--warn);color:#b96a0c;font-weight:700}
+
+/* steps */
+.steps{counter-reset:step;border-left:2px solid #d7e0fb;padding-left:1.5rem;margin:0}
+.steps li{list-style:none;margin-bottom:1.3rem;position:relative}
+.steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:-2.2rem;top:.1rem;width:1.55rem;height:1.55rem;
+  background:var(--brand);color:#fff;border-radius:50%;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.steps h3{margin:0 0 .2rem;font-size:1.02rem}
+.steps p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:.8rem;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f3f6ff}
+.faq-q .sign{color:var(--brand);font-size:1.2rem;transition:transform .22s ease}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;color:var(--muted);font-size:.95rem}
+.faq-item.open .faq-a{padding:0 1.2rem 1.1rem;max-height:22rem}
+
+/* banners */
+.banner-a{background:linear-gradient(120deg,#eaf0ff,#f4fbff);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.banner-a .copy{flex:1 1 16rem}
+.banner-a .copy p{margin:.4rem 0 0;color:var(--muted);font-size:.96rem}
+
+/* footer */
+.site-footer{background:#141c33;color:#c3cdec;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:.2rem 0 .6rem}
+.site-footer a{color:#c3cdec}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:.93rem}
+.site-footer li{margin-bottom:.35rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.85rem;color:#8d9ac0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#141c33;color:#fff;padding:.7rem 1.2rem;border-radius:.6rem;
+  font-size:.92rem;opacity:0;pointer-events:none;transition:all .28s ease;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(47,93,240,.35);opacity:0;pointer-events:none;transition:all .25s ease;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.hidden{display:none!important}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-in{grid-template-columns:1fr;padding:2.6rem 0 2.8rem}
+  .cols-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  html{font-size:15.5px}
+  .header-in{padding:.55rem 0}
+  .nav-toggle{display:inline-block}
+  .nav-wrap{margin-left:auto}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.5rem .9rem 1rem;gap:.1rem;
+    box-shadow:0 14px 24px rgba(20,35,90,.10);display:none;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.7rem .6rem}
+  .cols-3,.cols-2,.cols-4{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .section-head h2{font-size:1.5rem}
+  .steps{padding-left:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"r星网站加速",
+  "url":"https://www.rxing-site-accelerate.cn/",
+  "description":"r星网站加速专注R星平台访问优化，提供r星网站加速方案、线路测评与使用指南。",
+  "foundingDate":"2021",
+  "areaServed":"CN",
+  "knowsAbout":["r星网站加速","R星平台网络加速","R星网站加速工具"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"r星网站加速",
+  "url":"https://www.rxing-site-accelerate.cn/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.rxing-site-accelerate.cn/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="#top">r星<span>网站加速</span></a>
+    <div class="nav-wrap">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">菜单 ☰</button>
+      <nav aria-label="主导航">
+        <ul class="nav-list" id="navList">
+          <li><a href="#why" aria-current="true">加速原理</a></li>
+          <li><a href="#plans">线路方案</a></li>
+          <li><a href="#steps">使用流程</a></li>
+          <li><a href="#scene">场景测评</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-in">
+      <div>
+        <span class="hero-badge">2026 年度线路优化报告</span>
+        <h1>r星网站加速：让R星平台访问更快更稳</h1>
+        <p class="lead">面向国内玩家的 r星网站加速 服务说明，围绕登录页面加载、客户端更新、活动商店浏览三大环节优化链路，提供可对比的线路方案与清晰的排查流程，帮助你把等待时间压缩到最低。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#plans">查看加速方案</a>
+          <a class="button ghost" href="#steps">了解使用流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>28</strong>条可用专线</div>
+          <div><strong>96.4%</strong>页面首屏成功率</div>
+          <div><strong>平均 42ms</strong>国内加速节点延迟</div>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="https://picsum.photos/seed/rxing-accelerate-hero/900/620" alt="r星网站加速网络节点与延迟监控面板示意" width="900" height="620" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="container">
+      <div class="section-head">
+        <h2>为什么R星平台访问需要专门的加速</h2>
+        <p>R星的账户系统、商店页面与客户端更新服务分布在多个海外区域节点，国内直连时常出现握手超时、DNS 解析绕路、更新包下载中断等问题。r星网站加速 的做法并非简单"换一条路"，而是针对不同请求类型分层处理。</p>
+      </div>
+      <div class="card-grid cols-3">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>页面首屏优化</h3>
+          <p>登录页与官网活动页的静态资源体积大、跨区域依赖多，r星网站加速 会就近调度缓存节点，让首屏图片与脚本在第一时间返回，减少空白等待。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>更新下载提速</h3>
+          <p>客户端补丁多为大文件分片传输，加速线路会对丢失分片自动重试并切换备用通道，实测可将十 GB 级更新的中断率压到 1% 以下。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>登录态保持</h3>
+          <p>账号验证请求对时延格外敏感。r星网站加速 为验证接口单独规划低抖动通道，避免在多人同时上线的高峰时段反复掉线重登。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>商店与活动页</h3>
+          <p>促销季商店页并发量陡增，线路的智能负载调度会在节点拥堵前完成切换，页面滚动与筛选操作手感的提升最为明显。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">05</div>
+          <h3>DNS 解析纠偏</h3>
+          <p>部分宽带分配的默认 DNS 会把域名解析到绕路区域，加速服务内置解析纠偏，减少"能打开但极慢"的模糊故障。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">06</div>
+          <h3>全程日志可查</h3>
+          <p>每次加速都会生成握手时延、丢包率与重试次数记录，出现异常时可对照日志快速定位是本地网络、线路还是服务端的问题。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="background:linear-gradient(180deg,#ffffff,#f2f6ff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <h2>r星网站加速 线路方案与实时筛选</h2>
+        <p>不同地区宽带的出口差异较大，以下方案按使用场景划分，可点击标签筛选查看。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="方案筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部方案</button>
+        <button class="chip" data-filter="daily" aria-pressed="false">日常访问</button>
+        <button class="chip" data-filter="update" aria-pressed="false">大版本更新</button>
+        <button class="chip" data-filter="event" aria-pressed="false">活动季高峰</button>
+      </div>
+      <div class="card-grid cols-3" id="planGrid">
+        <article class="card plan-card" data-cat="daily">
+          <span class="tag">日常访问</span>
+          <h3>轻量基础线路</h3>
+          <p class="price">￥19 <small style="font-size:.85rem;font-weight:500;color:var(--muted)">/月</small></p>
+          <p>面向每天浏览账户页与商店页的轻度用户，提供 6 条国内入口节点，适合网页端为主的使用方式。</p>
+          <ul><li>网页首屏加速</li><li>解析纠偏</li><li>基础日志</li></ul>
+          <div class="like-row">
+            <button class="mini-btn like" aria-pressed="false">♥ 有用 <span class="count">126</span></button>
+            <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="update">
+          <span class="tag">大版本更新</span>
+          <h3>稳定专线方案</h3>
+          <p class="price">￥39 <small style="font-size:.85rem;font-weight:500;color:var(--muted)">/月</small></p>
+          <p>为客户端大版本更新设计的独立通道，支持分片重试与双通道冗余，长时间下载更稳。</p>
+          <ul><li>分片自动重试</li><li>双通道冗余</li><li>带宽峰值保障</li></ul>
+          <div class="like-row">
+            <button class="mini-btn like" aria-pressed="false">♥ 有用 <span class="count">248</span></button>
+            <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="event">
+          <span class="tag">活动季高峰</span>
+          <h3>高峰专享方案</h3>
+          <p class="price">￥69 <small style="font-size:.85rem;font-weight:500;color:var(--muted)">/月</small></p>
+          <p>促销与新内容上线期间启用优先队列，验证接口单独高速通道，避免高峰期反复重登。</p>
+          <ul><li>验证接口专通道</li><li>优先调度队列</li><li>1 对 1 故障排查</li></ul>
+          <div class="like-row">
+            <button class="mini-btn like" aria-pressed="false">♥ 有用 <span class="count">331</span></button>
+            <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="daily">
+          <span class="tag">多设备</span>
+          <h3>家庭共享方案</h3>
+          <p class="price">￥59 <small style="font-size:.85rem;font-weight:500;color:var(--muted)">/月</small></p>
+          <p>同一宽带下多台设备共享加速，路由器层生效，适合家用主机与电脑同时访问的情形。</p>
+          <ul><li>路由器层生效</li><li>最多 4 台设备</li><li>统一流量统计</li></ul>
+          <div class="like-row">
+            <button class="mini-btn like" aria-pressed="false">♥ 有用 <span class="count">187</span></button>
+            <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="update">
+          <span class="tag">大文件</span>
+          <h3>不限流量方案</h3>
+          <p class="price">￥89 <small style="font-size:.85rem;font-weight:500;color:var(--muted)">/月</small></p>
+          <p>适合频繁下载大型资源包的重度用户，取消月度流量上限，夜间时段还可额外提速。</p>
+          <ul><li>不限流量</li><li>夜间专属提速</li><li>下载队列管理</li></ul>
+          <div class="like-row">
+            <button class="mini-btn like" aria-pressed="false">♥ 有用 <span class="count">214</span></button>
+            <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card plan-card" data-cat="event">
+          <span class="tag">短周期</span>
+          <h3>周卡体验方案</h3>
+          <p class="price">￥12 <small style="font-size:.85rem;font-weight:500;color:var(--muted)">/7 天</small></p>
+          <p>只在周年活动或新内容上线那一周使用，短周期灵活开通，到期自动失效不续费。</p>
+          <ul><li>7 天有效期</li><li>到期自动失效</li><li>可切换线路不限次</li></ul>
+          <div class="like-row">
+            <button class="mini-btn like" aria-pressed="false">♥ 有用 <span class="count">95</span></button>
+            <button class="mini-btn save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p id="filterEmpty" class="hidden" style="color:var(--muted)">当前筛选条件下暂无方案，请切换其他标签。</p>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="container">
+      <div class="section-head">
+        <h2>r星网站加速 使用流程：四步完成配置</h2>
+        <p>整个流程不需要修改路由器，按顺序操作通常六分钟内即可完成。</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>检测本地出口</h3>
+          <p>先运行一次本地网络检测，记录运营商标识与当前出口延迟。r星网站加速 会依据结果推荐入口节点，避免盲目选择造成二次绕路。</p>
+        </li>
+        <li>
+          <h3>选择线路并建立连接</h3>
+          <p>在方案列表里挑选符合使用场景的线路，点击连接后系统会完成握手与路由表更新，界面会显示当前生效节点与实时延迟数值。</p>
+        </li>
+        <li>
+          <h3>验证访问链路</h3>
+          <p>打开R星账户页做一次页面加载测试，观察首屏时间与商品图片加载顺序；若出现异常，可直接切到备用节点重测，无需重新配置。</p>
+        </li>
+        <li>
+          <h3>按需微调与保存</h3>
+          <p>把常用线路加入收藏，后续一键启用。更新下载或活动高峰前，提前十分钟切换到对应方案，能明显减少高峰期的排队与重试。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="scene" style="background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <h2>三类典型场景的加速效果测评</h2>
+        <p>以下数据来自 2026 年第四季度在不同地区、不同运营商宽带下的抽样记录，供参考对比。</p>
+      </div>
+      <div class="card-grid cols-2">
+        <article class="card">
+          <img src="https://picsum.photos/seed/rxing-scene-login/760/420" alt="R星账户登录页面加速前后首屏时间对比示意图" width="760" height="420" loading="lazy">
+          <h3>场景一：账户页面登录</h3>
+          <p>在华东地区 200M 宽带抽样中，未加速时账户页首屏平均耗时 8.6 秒，启用 r星网站加速 后降至 2.1 秒左右。主要改善来自静态资源就近返回与解析纠偏，登录验证请求的抖动也由 ±180ms 收敛到 ±35ms。</p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/rxing-scene-update/760/420" alt="R星客户端大版本更新分片下载稳定性曲线" width="760" height="420" loading="lazy">
+          <h3>场景二：客户端大版本更新</h3>
+          <p>约 14GB 的内容更新在双通道冗余下完成时间由平均 96 分钟缩短到 41 分钟，中途分片重试次数从 37 次降到 4 次。若在夜间时段启用不限流量方案，速度还能再提升约 15%。</p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/rxing-scene-event/760/420" alt="活动季R星商店页面并发访问压力分布图" width="760" height="420" loading="lazy">
+          <h3>场景三：活动季商店浏览</h3>
+          <p>新品上架首日商店页并发压力最高。高峰专享方案的优先队列让页面切换与筛选响应保持在 1.4 秒以内，与同条件未加速的 5.8 秒相比差距明显，且未出现验证超时导致的重复登录。</p>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/rxing-scene-mobile/760/420" alt="移动网络下R星网站加速节点切换示意图" width="760" height="420" loading="lazy">
+          <h3>场景四：移动网络临时访问</h3>
+          <p>在 5G 与公共 Wi-Fi 环境下，节点切换的连续性更重要。线路支持断点续连，地铁等弱网场景中页面加载失败后的重试成功率约 93%，不需要手动重启即可恢复通道。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>r星网站加速 常见问题</h2>
+        <p>点击问题即可展开查看说明，如仍未解决可结合日志进一步排查。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">加速后页面仍然加载很慢怎么办？<span class="sign">+</span></button>
+          <div class="faq-a"><p>先在加速面板查看握手时延与丢包率，若本地区间丢包偏高，切换到同区域备用节点重测；若延迟正常但首屏依旧缓慢，多为本地 DNS 缓存未刷新，重启加速连接即可清空缓存并重新解析。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">大版本更新到一半中断会重新下载吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>不会全部重来。稳定专线方案支持分片级续传，重连后从已校验完成的分片继续，通常会保留 90% 以上进度，不必担心长时间等待被浪费。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一台宽带的家里多台设备怎么配置？<span class="sign">+</span></button>
+          <div class="faq-a"><p>选择家庭共享方案后在路由器层生效，无需逐台安装。配置完成后在面板里能看到各设备的流量与延迟统计，便于判断是哪一台设备占满了带宽。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">r星网站加速 会影响其他网站访问吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>不会。加速只对R星相关域名与更新服务域名生效，其余流量按原始路径直连。日常浏览、视频与其他服务不受影响，也不会额外产生流量绕行。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">活动季高峰出现登录超时如何处理？<span class="sign">+</span></button>
+          <div class="faq-a"><p>提前切换到高峰专享方案，验证接口会走独立通道。若已处于高峰时段，建议等待两分钟后重试并避开整点刷新，同时查看面板中的重试次数记录判断是否为服务端拥堵。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何判断当前线路是否已经在工作？<span class="sign">+</span></button>
+          <div class="faq-a"><p>面板顶部会显示生效节点名称与实时延迟，连接状态会由灰色变为品牌蓝。也可以在访问日志中看到新产生的握手记录；若没有任何日志条目，说明线路尚未接管当前请求。</p></div>
+        </div>
+      </div>
+      <div class="banner-a" style="margin-top:1.6rem">
+        <div class="copy">
+          <h3 style="margin:0">分享本页给同样在配置加速的朋友</h3>
+          <p>一键复制页面链接，对方打开即可查看本页的线路方案与排查流程。</p>
+        </div>
+        <button class="button primary" id="copyBtn">复制页面链接</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>r星网站加速</h3>
+        <p style="font-size:.93rem;margin:0">专注R星平台访问链路优化，提供线路方案对比、场景测评与故障排查说明，帮助国内用户更顺畅地完成登录、更新与商店浏览。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#why">加速原理</a></li>
+          <li><a href="#plans">线路方案</a></li>
+          <li><a href="#steps">使用流程</a></li>
+          <li><a href="#scene">场景测评</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>常见需求</h3>
+        <ul>
+          <li><a href="#plans">R星平台网络加速</a></li>
+          <li><a href="#scene">R星网站加速工具</a></li>
+          <li><a href="#faq">加速后仍然卡顿</a></li>
+          <li><a href="#steps">路由器层配置</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务时段</h3>
+        <ul>
+          <li>在线排查：每日 09:00–24:00</li>
+          <li>线路维护：每周三凌晨</li>
+          <li>更新提醒：重大版本前 24 小时</li>
+          <li>最近更新：2026/12/24</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 r星网站加速 · 页面内容仅用于网络访问优化信息说明</span>
+      <a href="#top">回到页面顶部</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var navList=document.getElementById('navList');
+  navToggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航当前项高亮 */
+  var navLinks=Array.prototype.slice.call(navList.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function syncNav(){
+    var y=window.scrollY+140,current=0;
+    sections.forEach(function(sec,i){if(sec&&sec.offsetTop<=y)current=i;});
+    navLinks.forEach(function(a,i){
+      if(i===current){a.setAttribute('aria-current','true');}
+      else{a.removeAttribute('aria-current');}
+    });
+  }
+
+  /* Toast */
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 方案筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#planGrid .card');
+  var emptyTip=document.getElementById('filterEmpty');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter'),shown=0;
+      cards.forEach(function(card){
+        var ok=(f==='all'||card.getAttribute('data-cat')===f);
+        card.classList.toggle('hidden',!ok);
+        if(ok)shown++;
+      });
+      emptyTip.classList.toggle('hidden',shown>0);
+    });
+  });
+
+  /* 点赞 + 收藏 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.count');
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.classList.toggle('liked',!on);
+      num.textContent=parseInt(num.textContent,10)+(on?-1:1);
+      showToast(on?'已取消标记':'感谢反馈，已记录为有用');
+    });
+  });
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.classList.toggle('saved',!on);
+      btn.textContent=on?'☆ 收藏':'★ 已收藏';
+      showToast(on?'已取消收藏该方案':'已收藏该方案');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      item.classList.toggle('open',!open);
+      q.setAttribute('aria-expanded',open?'false':'true');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    function done(){showToast('页面链接已复制到剪贴板');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done,function(){
+        fallbackCopy(url);done();
+      });
+    }else{fallbackCopy(url);done();}
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    toTop.classList.toggle('show',y>520);
+    syncNav();
+  },{passive:true});
+  syncNav();
+})();
+</script>
+</body>
+</html>
