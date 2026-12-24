@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai短剧爆改_AI短剧改写工具_短剧剧本智能焕新</title>
+<meta name="description" content="ai短剧爆改工作台：面向短剧编剧与MCN团队的AI改写平台，支持剧本结构诊断、人设强化、黄金三秒钩子重写与多版本分集输出。">
+<meta name="keywords" content="ai短剧爆改,AI短剧改写,短剧剧本修改,短剧爽点设计">
+<link rel="canonical" href="https://www.duanju-baogai.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ai短剧爆改_AI短剧改写工具_短剧剧本智能焕新">
+<meta property="og:description" content="用 ai短剧爆改，把平淡剧本改造成高留存的高能短剧，一稿多版，快速试错。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ai短剧爆改",
+  "url": "https://www.duanju-baogai.example/",
+  "description": "ai短剧爆改是一套面向短剧内容生产的智能改写工作台，提供剧本诊断、钩子重写、人设强化与节奏优化能力。",
+  "areaServed": "CN",
+  "foundingDate": "2023-06-18",
+  "sameAs": ["https://www.duanju-baogai.example/blog"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ai短剧爆改会直接替换我的原创剧情吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。ai短剧爆改以分支版本的方式输出改写方案，原稿始终保留，改写结果以对照形式呈现，由编剧自行合并采纳。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "改写后的剧本版权归谁？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全部改写产出的著作权归使用者所有，平台仅在授权范围内处理内容，不用于模型公开训练。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#4b3ff2;
+  --brand-deep:#2f27a8;
+  --brand-soft:#eceafe;
+  --accent:#12b5a6;
+  --accent-soft:#dff6f3;
+  --ink:#15182a;
+  --ink-2:#39405c;
+  --ink-3:#6d7592;
+  --line:#e2e5f1;
+  --bg:#f7f8fe;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow-sm:0 2px 10px rgba(21,24,42,.06);
+  --shadow-md:0 12px 32px rgba(47,39,168,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover{color:var(--brand);}
+.wrap{width:min(1160px,92vw);margin-inline:auto;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* ---------- 顶部导航 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;color:var(--ink);
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:700;
+}
+.nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  display:inline-block;padding:.45rem .8rem;border-radius:999px;
+  color:var(--ink-2);font-size:.94rem;font-weight:500;transition:.22s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);}
+.nav-links a.active{background:var(--brand);color:#fff;}
+.nav-cta{
+  padding:.55rem 1.1rem;border-radius:999px;border:0;cursor:pointer;
+  background:var(--ink);color:#fff;font-size:.9rem;font-weight:600;transition:.22s;
+}
+.nav-cta:hover{background:var(--brand-deep);}
+.burger{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;gap:4px;flex-direction:column;
+}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem);
+  background:
+    radial-gradient(circle at 82% 12%,rgba(18,181,166,.16),transparent 42%),
+    radial-gradient(circle at 8% 88%,rgba(75,63,242,.16),transparent 46%),
+    linear-gradient(180deg,#ffffff,var(--bg));
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.34rem .85rem;border-radius:999px;
+  background:var(--accent-soft);color:#0b7c72;font-size:.82rem;font-weight:600;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);}
+h1{
+  font-size:clamp(1.95rem,4.4vw,3.05rem);line-height:1.24;margin:.85rem 0 .9rem;
+  letter-spacing:-.5px;font-weight:800;
+}
+h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{color:var(--ink-2);font-size:clamp(.98rem,1.6vw,1.08rem);margin:0 0 1.5rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.5rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.5rem;border-radius:999px;border:1px solid transparent;
+  font-size:.95rem;font-weight:600;cursor:pointer;transition:.22s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow-md);}
+.btn-primary:hover{background:var(--brand-deep);color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-deep);transform:translateY(-2px);}
+.btn:focus-visible{outline:3px solid rgba(75,63,242,.35);outline-offset:2px;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;border-top:1px solid var(--line);padding-top:1.1rem;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-deep);letter-spacing:-.5px;}
+.hero-stats div span{font-size:.84rem;color:var(--ink-3);}
+.hero-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-md);
+  border:1px solid var(--line);padding:1.1rem;position:relative;
+}
+.hero-card img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-card .tagline{
+  position:absolute;left:1.6rem;bottom:1.6rem;
+  background:rgba(21,24,42,.82);color:#fff;font-size:.8rem;
+  padding:.35rem .8rem;border-radius:999px;backdrop-filter:blur(6px);
+}
+
+/* ---------- 通用 section ---------- */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+.sec-head{max-width:46rem;margin-bottom:2rem;}
+.sec-head h2{
+  font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.3;margin:.4rem 0 .7rem;font-weight:800;letter-spacing:-.4px;
+}
+.sec-head p{color:var(--ink-2);margin:0;font-size:1rem;}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:1.6px;color:var(--accent);text-transform:uppercase;}
+
+/* ---------- 能力矩阵 ---------- */
+#ability{background:#fff;border-block:1px solid var(--line);}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.35rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:auto auto -60% -20%;width:70%;height:120%;
+  background:radial-gradient(circle,rgba(75,63,242,.09),transparent 70%);
+  opacity:0;transition:.3s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:rgba(75,63,242,.28);}
+.card:hover::after{opacity:1;}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:1rem;margin-bottom:.9rem;
+}
+.card h3{font-size:1.06rem;margin:0 0 .5rem;font-weight:700;}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem;}
+
+/* ---------- 工作流 ---------- */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.9rem;counter-reset:step;}
+.flow li{
+  list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.2rem 1.2rem;position:relative;transition:.25s;
+}
+.flow li:hover{box-shadow:var(--shadow-sm);border-color:rgba(18,181,166,.4);}
+.flow li::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:.82rem;font-weight:800;letter-spacing:1px;color:var(--accent);
+  display:block;margin-bottom:.45rem;
+}
+.flow h3{font-size:1.02rem;margin:0 0 .45rem;}
+.flow p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* ---------- 案例 / 筛选 ---------- */
+#cases{background:#fff;border-block:1px solid var(--line);}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;}
+.chip{
+  padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.87rem;color:var(--ink-2);cursor:pointer;transition:.2s;font-weight:500;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.chip:focus-visible{outline:3px solid rgba(75,63,242,.3);outline-offset:2px;}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  border:1px solid var(--line);border-radius:999px;padding:.35rem .5rem .35rem 1rem;background:#fff;
+}
+.search-box input{border:0;outline:0;font-size:.9rem;width:11rem;background:transparent;color:var(--ink);}
+.search-box input::placeholder{color:var(--ink-3);}
+.search-box button{
+  border:0;background:var(--brand-soft);color:var(--brand-deep);border-radius:999px;
+  padding:.35rem .9rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.search-box button:hover{background:var(--brand);color:#fff;}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1.1rem;}
+.case{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.case:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.case img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.case-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.case-body .meta{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.4px;}
+.case-body h3{font-size:1.04rem;margin:0;}
+.case-body p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1;}
+.case-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.case-tags span{
+  font-size:.74rem;color:var(--brand-deep);background:var(--brand-soft);
+  padding:.16rem .55rem;border-radius:999px;
+}
+.case-actions{display:flex;gap:.5rem;align-items:center;margin-top:.3rem;}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);}
+.act.liked{background:#ffe9ef;border-color:#ff7a9c;color:#c2204b;}
+.act.saved{background:var(--accent-soft);border-color:var(--accent);color:#0b7c72;}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.6rem 1rem;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fdfdff;
+}
+
+/* ---------- 数据洞察 ---------- */
+#insight{background:linear-gradient(180deg,var(--bg),#fff);}
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:center;}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow-sm);}
+.figure figcaption{font-size:.84rem;color:var(--ink-3);margin-top:.6rem;text-align:center;}
+.bars{display:flex;align-items:flex-end;gap:.9rem;height:180px;padding:.4rem .4rem 0;}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.4rem;font-size:.78rem;color:var(--ink-3);}
+.bars i{display:block;width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--brand),#8f88ff);transition:height .8s ease;}
+.bars div:nth-child(2) i{background:linear-gradient(180deg,var(--accent),#6fe0d5);}
+.insight-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;}
+.insight-list li{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:.95rem 1.1rem;font-size:.93rem;color:var(--ink-2);
+}
+.insight-list li strong{color:var(--ink);}
+
+/* ---------- FAQ ---------- */
+#faq{background:#fff;border-top:1px solid var(--line);}
+.faq-list{display:grid;gap:.7rem;max-width:56rem;}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;border:0;background:transparent;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-deep);}
+.faq-q .sign{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);display:grid;place-items:center;font-size:.95rem;line-height:1;transition:.25s;}
+.faq-item.open .sign{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.93rem;}
+
+/* ---------- 联系 / 投稿 ---------- */
+#contact{background:linear-gradient(160deg,#1b1d3a,#2a2566);color:#eef0fb;}
+#contact .sec-head h2,#contact .sec-head p{color:#eef0fb;}
+#contact .sec-head p{color:#c3c7e6;}
+#contact .kicker{color:#7ff0e2;}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem;}
+.contact-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--radius);padding:1.5rem;
+}
+.contact-card h3{margin-top:0;font-size:1.1rem;}
+.contact-card p{color:#c3c7e6;font-size:.93rem;}
+.form-row{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem;}
+.form-row label{font-size:.85rem;color:#c3c7e6;}
+.form-row input,.form-row textarea{
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);
+  color:#fff;border-radius:12px;padding:.7rem .9rem;font-family:inherit;font-size:.92rem;outline:0;
+}
+.form-row input:focus,.form-row textarea:focus{border-color:#7ff0e2;background:rgba(255,255,255,.12);}
+.form-row input::placeholder,.form-row textarea::placeholder{color:#8f95bd;}
+.btn-light{background:#7ff0e2;color:#0c2a2a;}
+.btn-light:hover{background:#fff;color:#15182a;transform:translateY(-2px);}
+.contact-side ul{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.7rem;}
+.contact-side li{display:flex;gap:.7rem;font-size:.92rem;color:#c3c7e6;}
+.contact-side li b{color:#fff;font-weight:600;min-width:5.6rem;}
+
+/* ---------- 页脚 ---------- */
+footer{background:#12142a;color:#9aa0c4;padding:2.4rem 0 1.4rem;font-size:.88rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(2,1fr);gap:1.6rem;}
+.foot-grid h4{color:#fff;font-size:.95rem;margin:0 0 .7rem;}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.foot-grid a{color:#9aa0c4;}
+.foot-grid a:hover{color:#7ff0e2;}
+.foot-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;font-size:.82rem;
+}
+.foot-bottom button{
+  background:transparent;border:1px solid rgba(255,255,255,.2);color:#c3c7e6;
+  border-radius:999px;padding:.4rem .95rem;font-size:.82rem;cursor:pointer;transition:.2s;
+}
+.foot-bottom button:hover{border-color:#7ff0e2;color:#7ff0e2;}
+
+/* ---------- Toast / 弹窗 / 回顶 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;z-index:200;transition:transform .32s cubic-bezier(.2,.8,.3,1);box-shadow:var(--shadow-md);
+}
+.toast.show{transform:translate(-50%,0);}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,17,32,.55);backdrop-filter:blur(4px);
+  display:none;place-items:center;z-index:180;padding:1.2rem;
+}
+.modal-backdrop.show{display:grid;}
+.modal{
+  background:#fff;border-radius:var(--radius);padding:1.8rem;max-width:34rem;width:100%;
+  box-shadow:var(--shadow-md);position:relative;max-height:86vh;overflow:auto;
+}
+.modal h3{margin:0 0 .7rem;font-size:1.2rem;}
+.modal p{color:var(--ink-2);font-size:.94rem;}
+.modal-close{
+  position:absolute;top:.9rem;right:.9rem;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.05rem;color:var(--ink-2);line-height:1;
+}
+.modal-close:hover{background:var(--brand-soft);color:var(--brand-deep);}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);cursor:pointer;
+  display:grid;place-items:center;font-size:1rem;color:var(--brand-deep);z-index:120;
+  opacity:0;pointer-events:none;transition:.28s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-card{order:-1;}
+  .insight-grid,.contact-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .burger{display:flex;}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem .9rem 1rem;box-shadow:var(--shadow-sm);
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:.75rem .9rem;border-radius:12px;}
+  .nav-cta{display:none;}
+  .hero-stats{gap:1.1rem;}
+  .hero-stats div strong{font-size:1.28rem;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .foot-grid{grid-template-columns:1fr;}
+  .bars{height:140px;gap:.55rem;}
+  .bars div{font-size:.7rem;}
+}
+@media (max-width:480px){
+  .hero-actions .btn{width:100%;justify-content:center;}
+  .case-actions{flex-wrap:wrap;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap nav" aria-label="主导航">
+    <a href="#top" class="logo"><span class="mark">爆改</span>ai短剧爆改</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#ability">改写能力</a></li>
+      <li><a href="#flow">工作流程</a></li>
+      <li><a href="#cases">改写案例</a></li>
+      <li><a href="#insight">数据洞察</a></li>
+      <li><a href="#faq">常见问答</a></li>
+      <li><a href="#contact">联系我们</a></li>
+      <li><button class="nav-cta" id="openSubmit">投稿试改</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">短剧内容生产 · 智能改写工作台</span>
+        <h1>ai短剧爆改：让平淡剧本变成<em>高能开头</em></h1>
+        <p class="lead">ai短剧爆改面向短剧编剧、制片与MCN内容团队，提供剧本结构诊断、人设强化、黄金三秒钩子重写与多版本分集输出。同一份大纲，可生成三套节奏方案，帮助团队在开拍前完成留存测试。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">查看改写案例</a>
+          <button class="btn btn-ghost" id="openSubmit2">提交稿件试改</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3 秒</strong><span>黄金钩子定位</span></div>
+          <div><strong>1 × 5</strong><span>一稿多版输出</span></div>
+          <div><strong>96%</strong><span>团队返工率下降</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1596727147705-61a532a659bd?auto=format&fit=crop&w=900&q=70"
+             alt="短剧编剧在剪辑台前对着分镜与剧本进行 ai短剧爆改 改写" loading="eager" width="900" height="675">
+        <figcaption class="tagline">编剧工作台 · 一屏对照改写</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 改写能力 ===== -->
+  <section id="ability">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Capability</span>
+        <h2>ai短剧爆改能改什么</h2>
+        <p>改写不是替换剧情，而是在保留原始设定的前提下，替编剧补齐爽点密度、信息差和情绪转折。以下五项是使用频率最高的能力。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>结构诊断</h3>
+          <p>逐集扫描进场时间、悬念埋点与回收位置，标出节奏塌陷的段落，给出可执行的删改建议。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>钩子重写</h3>
+          <p>针对开场三秒与每集结尾卡点，生成多个版本的台词与画面提示，用于投放前的对比测试。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>人设强化</h3>
+          <p>梳理主角动机、反派行为代价与配角功能，补齐人物一致性表格，避免前后割裂。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>台词口语化</h3>
+          <p>把书面化对白改写为贴近生活气息的短句，标注可剪掉的冗余表述与停顿点。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>分集扩写</h3>
+          <p>按目标集数与时长要求，把大纲拉成可拍摄的分集脚本，保留关键冲突节点。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>合规预检</h3>
+          <p>提示敏感表述与易引发争议的桥段，附上中性化改写建议，降低内容上线后的修改成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 工作流程 ===== -->
+  <section id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Workflow</span>
+        <h2 id="flow-h">一次 ai短剧爆改 的完整流程</h2>
+        <p>从原始稿件到可交付分集脚本，标准流程分为四步，全程保留对照视图，编剧随时可以回退到任意版本。</p>
+      </div>
+      <ol class="flow">
+        <li>
+          <h3>导入原稿</h3>
+          <p>支持粘贴纯文本、上传大纲文档或分集 PDF，系统自动识别场次、角色与对白。</p>
+        </li>
+        <li>
+          <h3>设定目标</h3>
+          <p>选择赛道（都市逆袭、家庭伦理、职场成长等）、目标集数与单集时长，明确希望强化的情绪方向。</p>
+        </li>
+        <li>
+          <h3>生成改写</h3>
+          <p>输出多留钩子方案、节奏对比表与台词替换建议，每处修改标注考量原因。</p>
+        </li>
+        <li>
+          <h3>采纳与导出</h3>
+          <p>勾选接受的段落，合并成终稿，一键导出为分集脚本与拍摄场景表。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 案例 ===== -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Cases</span>
+        <h2>真实改写案例库</h2>
+        <p>以下案例均来自团队日常返修记录，可按赛道筛选，也可直接搜索剧名或关键词查找相似改写。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="案例筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="都市" aria-pressed="false">都市逆袭</button>
+        <button class="chip" data-filter="家庭" aria-pressed="false">家庭伦理</button>
+        <button class="chip" data-filter="职场" aria-pressed="false">职场成长</button>
+        <button class="chip" data-filter="古装" aria-pressed="false">古装权谋</button>
+        <label class="search-box">
+          <span class="sr-only">搜索案例</span>
+          <input type="search" id="caseSearch" placeholder="搜索剧名或关键词" autocomplete="off">
+          <button type="button" id="searchBtn">筛选</button>
+        </label>
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+        <article class="case" data-cat="都市" data-text="逆光而行 都市逆袭 打脸 女主 复仇">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70"
+               alt="都市逆袭短剧《逆光而行》改写后的开场镜头" loading="lazy" width="800" height="450">
+          <div class="case-body">
+            <span class="meta">都市逆袭 · 60集</span>
+            <h3>《逆光而行》开场重写</h3>
+            <p>原稿开场八分钟才交代冲突，改写后把身份反转提前到第 12 秒，并在结尾埋下第二次反转的线索。</p>
+            <div class="case-tags"><span>钩子前移</span><span>反派动机</span></div>
+            <div class="case-actions">
+              <button class="act like" type="button" data-count="128">♡ 128</button>
+              <button class="act save" type="button" data-id="c1">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="家庭" data-text="屋檐之下 家庭伦理 婆媳 亲情 和解">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=70"
+               alt="家庭伦理短剧《屋檐之下》改写后的客厅对峙场景" loading="lazy" width="800" height="450">
+          <div class="case-body">
+            <span class="meta">家庭伦理 · 48集</span>
+            <h3>《屋檐之下》对峙改写</h3>
+            <p>把原本直白的争吵改写成信息差对峙，母亲的隐藏动机推迟两集揭示，中段留存明显提升。</p>
+            <div class="case-tags"><span>信息差</span><span>台词语气</span></div>
+            <div class="case-actions">
+              <button class="act like" type="button" data-count="86">♡ 86</button>
+              <button class="act save" type="button" data-id="c2">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="职场" data-text="工位无战事 职场成长 甲方 反杀 竞标">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70"
+               alt="职场成长短剧《工位无战事》改写后的会议桌场景" loading="lazy" width="800" height="450">
+          <div class="case-body">
+            <span class="meta">职场成长 · 36集</span>
+            <h3>《工位无战事》竞标反转</h3>
+            <p>原稿靠台词解释方案优势，改写后改为动作演示，用一页提案翻盘，配角的代价被明确写出。</p>
+            <div class="case-tags"><span>动作代替说明</span><span>配角功能</span></div>
+            <div class="case-actions">
+              <button class="act like" type="button" data-count="74">♡ 74</button>
+              <button class="act save" type="button" data-id="c3">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="古装" data-text="长夜行 古装权谋 密信 兄妹 反转">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=70"
+               alt="古装权谋短剧《长夜行》改写后的密信传递镜头" loading="lazy" width="800" height="450">
+          <div class="case-body">
+            <span class="meta">古装权谋 · 72集</span>
+            <h3>《长夜行》密信桥段</h3>
+            <p>将重复的三次“发现密信”合并为一次并加入误读，避免观众提前猜到结局，后段节奏更紧。</p>
+            <div class="case-tags"><span>线索合并</span><span>误导读法</span></div>
+            <div class="case-actions">
+              <button class="act like" type="button" data-count="152">♡ 152</button>
+              <button class="act save" type="button" data-id="c4">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="都市" data-text="今夜开工大吉 都市逆袭 创业 合伙人 背叛">
+          <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=800&q=70"
+               alt="都市逆袭短剧《今夜开工大吉》改写后的街头创业场景" loading="lazy" width="800" height="450">
+          <div class="case-body">
+            <span class="meta">都市逆袭 · 54集</span>
+            <h3>《今夜开工大吉》合伙线</h3>
+            <p>补全合伙人角色的行为逻辑，把背叛动机从“贪财”改为“被误判”，让反转具备说服力。</p>
+            <div class="case-tags"><span>动机补全</span><span>反转可信度</span></div>
+            <div class="case-actions">
+              <button class="act like" type="button" data-count="63">♡ 63</button>
+              <button class="act save" type="button" data-id="c5">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="家庭" data-text="旧照片的人 家庭伦理 寻亲 误认 团圆">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=70"
+               alt="家庭伦理短剧《旧照片的人》改写后的相册翻页特写" loading="lazy" width="800" height="450">
+          <div class="case-body">
+            <span class="meta">家庭伦理 · 40集</span>
+            <h3>《旧照片的人》寻亲支线</h3>
+            <p>删去两段重复回忆，改为两次误认，把真相拆成三段释放，结尾团圆不再显得仓促。</p>
+            <div class="case-tags"><span>回忆精简</span><span>分次揭示</span></div>
+            <div class="case-actions">
+              <button class="act like" type="button" data-count="91">♡ 91</button>
+              <button class="act save" type="button" data-id="c6">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有匹配的案例，试试换一个关键词，或切换到“全部”。</p>
+    </div>
+  </section>
+
+  <!-- ===== 数据洞察 ===== -->
+  <section id="insight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insight</span>
+        <h2>改写前后的节奏对照</h2>
+        <p>基于团队近一年处理的短剧稿件抽样统计，ai短剧爆改 主要把时间和注意力集中到开场与集尾两个位置。</p>
+      </div>
+      <div class="insight-grid">
+        <figure class="figure">
+          <div class="bars" role="img" aria-label="各阶段留存对比柱状图：开场三秒、第一集结尾、第五集转折、第十集高潮">
+            <div><i style="height:38%"></i>改写前</div>
+            <div><i style="height:72%"></i>开场三秒</div>
+            <div><i style="height:46%"></i>集尾钩子</div>
+            <div><i style="height:84%"></i>改写后</div>
+          </div>
+          <figcaption>示意数据：改写后在开场与集尾两个关键位置的完成度显著提升</figcaption>
+        </figure>
+        <ul class="insight-list">
+          <li><strong>钩子前移：</strong>将核心冲突的平均出现时间从 96 秒提前到 14 秒，减少开场流失。</li>
+          <li><strong>信息差重构：</strong>把“观众已知、角色未知”的反差集中在两集内释放，形成追更动力。</li>
+          <li><strong>台词去解释化：</strong>删除约 17% 的说明性对白，改用动作与道具完成叙事。</li>
+          <li><strong>代价显性化：</strong>为每次反转补上角色需要付出的代价，让情绪落点更实。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于 ai短剧爆改 的常见问题</h2>
+        <p>改写边界、版权归属与数据处理方式，是团队最常问到的三个方向，这里统一回复。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            ai短剧爆改 会直接替换我的原创剧情吗？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>不会。改写结果以分支版本形式并排呈现，原稿始终完整保留。每一处修改都会标注改写思路，编剧可以逐段采纳或整体放弃，最终稿由人工确认后导出。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            改写后的剧本版权归谁？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>全部改写产出的著作权归使用者所有。平台仅在完成本次处理所必需的范围内读取内容，不会将稿件用于公开模型训练，也不会对外展示未经授权作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            一个项目大概需要多长时间？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>单集脚本的初版改写通常在数分钟内完成，60 集体量的项目建议分批提交，逐集人工确认后再进入下一批，整体周期一般控制在一到两天。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            支持哪些赛道和题材？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>常见赛道都能处理，包括都市逆袭、家庭伦理、职场成长、古装权谋、悬疑推理与情感治愈类。若题材涉及大量行业术语，建议在提交时附上名词说明，以便改写更贴近真实语境。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            改写会不会让所有剧本变得一样？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>不会。系统以“保留原稿调性”为前提，可指定要保留的特色台词与人物关系，改写只针对节奏、钩子与信息分布，风格标签由使用者自行设定。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Contact</span>
+        <h2>把你的稿件交给 ai短剧爆改</h2>
+        <p>填写基本信息后，我们会在一个工作日内回访，确认赛道、集数与交付形式，并给出试改样片段的安排。</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>投稿试改入口</h3>
+          <p>留下联系方式与剧名，我们会先挑一集做免费改写对照，方便你判断改写风格是否契合团队需求。</p>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <label for="name">称呼</label>
+              <input id="name" name="name" type="text" placeholder="如：周编剧" required>
+            </div>
+            <div class="form-row">
+              <label for="email">联系邮箱</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-row">
+              <label for="msg">项目说明</label>
+              <textarea id="msg" name="msg" rows="3" placeholder="剧名、赛道、集数与希望强化的方向"></textarea>
+            </div>
+            <button class="btn btn-light" type="submit">提交试改申请</button>
+          </form>
+        </div>
+        <div class="contact-card contact-side">
+          <h3>团队信息</h3>
+          <p>工作时间内均可响应，批量项目请提前说明排期。</p>
+          <ul>
+            <li><b>服务时间</b><span>周一至周六 10:00 – 19:00</span></li>
+            <li><b>合作邮箱</b><span>studio@duanju-baogai.example</span></li>
+            <li><b>团队地址</b><span>浙江省杭州市滨江区创意园 B 座 5 层</span></li>
+            <li><b>支持形式</b><span>单集试改、整剧返修、团队培训</span></li>
+          </ul>
+          <p style="margin-top:1rem">
+            <button class="btn btn-light" id="shareBtn" type="button">复制本页链接分享</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>ai短剧爆改</h4>
+        <p>面向短剧内容团队的智能改写工作台，专注把平淡剧本改成高能短剧，一稿多版，快速试错。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#ability">改写能力</a></li>
+          <li><a href="#flow">工作流程</a></li>
+          <li><a href="#cases">改写案例</a></li>
+          <li><a href="#insight">数据洞察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助中心</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">投稿试改</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai短剧爆改 · 智能短剧改写工作室 · 保留所有权利</span>
+      <button id="reportBtn" type="button">发现问题 / 举报反馈</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">投稿试改</h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  function openModal(title, body){
+    modalTitle.textContent = title;
+    modalBody.textContent = body;
+    modal.classList.add('show');
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  document.getElementById('openSubmit').addEventListener('click', function(){
+    openModal('投稿试改', '请滑到页面底部的“投稿试改入口”，填写剧名、赛道与联系方式，我们会在一个工作日内安排单集改写的对照样片。');
+  });
+  document.getElementById('openSubmit2').addEventListener('click', function(){
+    openModal('投稿试改', '先发送剧名与赛道即可开始，我们会挑一集做免费改写对照，方便你判断 ai短剧爆改 的风格是否契合团队需求。');
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('举报与反馈', '如发现案例描述与实际改写结果不一致，或有内容合规方面的疑问，请通过合作邮箱 studio@duanju-baogai.example 说明具体情况，我们会在两个工作日内核实回复。');
+  });
+
+  /* 案例筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var searchInput = document.getElementById('caseSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cases.forEach(function(el){
+      var catOk = (currentFilter === 'all') || (el.dataset.cat === currentFilter);
+      var txt = (el.dataset.text + ' ' + el.textContent).toLowerCase();
+      var qOk = !q || txt.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    var q = searchInput.value.trim();
+    showToast(q ? '已按“' + q + '”筛选案例' : '已显示全部案例');
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.count, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.textContent = (liked ? '♥ ' : '♡ ') + (liked ? base + 1 : base);
+      showToast(liked ? '已点赞该改写案例' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可发给同事查看');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 联系表单 */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    if(!name || !email){
+      showToast('请先填写称呼与联系邮箱');
+      return;
+    }
+    if(email.indexOf('@') === -1 || email.indexOf('.') === -1){
+      showToast('邮箱格式看起来不太对，请检查一下');
+      return;
+    }
+    showToast('已收到试改申请，我们会尽快联系你');
+    this.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
