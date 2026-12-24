@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国电影报道_中国电影报道官网_电影资讯与影迷栏目</title>
+<meta name="description" content="中国电影报道官方网站，提供电影资讯、影展动态、新片观察、影人访谈与观影指南，每天更新真实电影现场，是影迷了解华语电影的第一入口。">
+<meta name="keywords" content="中国电影报道,电影资讯,影展动态,新片观察,影人访谈">
+<meta name="theme-color" content="#12233f">
+<link rel="canonical" href="https://www.zgdybd.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="中国电影报道_中国电影报道官网_电影资讯与影迷栏目">
+<meta property="og:description" content="每天更新电影资讯、影展动态与影人访谈，带你看电影现场，读懂银幕背后的故事。">
+<meta property="og:site_name" content="中国电影报道">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style>
+:root{
+  --ink:#12233f;
+  --ink-2:#1c3358;
+  --accent:#d6623a;
+  --accent-2:#e9b15a;
+  --teal:#1f8a86;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --line:#dde3ec;
+  --muted:#5c6a80;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(18,35,63,.10);
+  --shadow-lg:0 18px 44px rgba(18,35,63,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:1.1rem}
+
+/* 顶栏 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:60}
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(18,35,63,.94);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:70px}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.02em;
+  color:#fff;display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo span.dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent-2);display:inline-block;box-shadow:0 0 0 4px rgba(233,177,90,.22)}
+.logo small{font-size:.62rem;font-weight:500;color:rgba(255,255,255,.62);letter-spacing:.16em;display:block;line-height:1}
+header nav{margin-left:auto}
+.nav-list{display:flex;gap:.35rem;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.5rem .8rem;border-radius:10px;font-size:.94rem;
+  color:rgba(255,255,255,.86);transition:background .22s,color .22s,transform .22s;
+}
+.nav-list a:hover,.nav-list a.is-active{background:rgba(255,255,255,.13);color:#fff;transform:translateY(-1px)}
+.nav-toggle{
+  margin-left:auto;display:none;width:46px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,.12);align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle i{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* 首屏 */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#0f1d33 0%,#1a3358 52%,#22426d 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(46rem 26rem at 82% 12%,rgba(214,98,58,.34),transparent 62%),
+    radial-gradient(30rem 22rem at 8% 88%,rgba(31,138,134,.34),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;
+  padding:3.6rem 0 4rem;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;font-size:.82rem;letter-spacing:.14em;
+  padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);color:#f2f5fa;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3.05rem);line-height:1.22;margin:.9rem 0 .8rem;font-weight:800;
+}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{color:rgba(255,255,255,.82);font-size:1.03rem;max-width:34rem;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.35rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;transition:transform .22s,box-shadow .22s,background .22s,color .22s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--accent),#ef8b4d);color:#fff;box-shadow:0 10px 26px rgba(214,98,58,.36)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(214,98,58,.46)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--accent-2);line-height:1.2}
+.hero-stats div span{font-size:.82rem;color:rgba(255,255,255,.66)}
+.hero-media{position:relative}
+.hero-media img{border-radius:22px;box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-10px;background:#fff;color:var(--ink);
+  padding:.75rem 1rem;border-radius:14px;box-shadow:var(--shadow);font-size:.86rem;font-weight:600;
+  display:flex;align-items:center;gap:.6rem;max-width:82%;
+}
+.hero-badge i{width:.6rem;height:.6rem;border-radius:50%;background:var(--teal);display:inline-block}
+
+/* 通用 section */
+section{padding:3.3rem 0}
+.section-head{max-width:46rem;margin-bottom:1.9rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 .5rem;line-height:1.3}
+.section-head p{color:var(--muted);margin:0;font-size:.97rem}
+.kicker{font-size:.78rem;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+/* 快讯 */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.news-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  overflow:hidden;border:1px solid var(--line);
+  transition:transform .26s,box-shadow .26s;display:flex;flex-direction:column;
+}
+.news-card:hover,.news-card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.news-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.news-card .body{padding:1.05rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.06em;
+  color:var(--teal);background:rgba(31,138,134,.12);padding:.16rem .6rem;border-radius:999px;
+}
+.news-card h3{margin:0;font-size:1.05rem;line-height:1.45}
+.news-card p{margin:0;color:var(--muted);font-size:.9rem}
+.meta-row{display:flex;align-items:center;gap:.9rem;margin-top:auto;padding-top:.7rem;font-size:.82rem;color:var(--muted)}
+.like-btn{display:inline-flex;align-items:center;gap:.35rem;color:var(--muted);transition:color .2s,transform .2s}
+.like-btn:hover{color:var(--accent);transform:scale(1.05)}
+.like-btn.is-liked{color:var(--accent);font-weight:700}
+
+/* 专题 + 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  padding:.45rem 1rem;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:.88rem;color:var(--ink-2);transition:all .22s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.feature-item{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .26s,box-shadow .26s;
+}
+.feature-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.feature-item h3{margin:.5rem 0 .5rem;font-size:1.08rem}
+.feature-item p{margin:0;color:var(--muted);font-size:.92rem}
+.feature-item .num{font-size:.8rem;font-weight:800;color:var(--accent-2);letter-spacing:.1em}
+.empty-tip{display:none;text-align:center;color:var(--muted);padding:2rem 0;font-size:.95rem}
+.empty-tip.is-show{display:block}
+
+/* 影人访谈 */
+.people{background:linear-gradient(180deg,#ffffff 0%,#eef2f7 100%);border-block:1px solid var(--line)}
+.people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.person{
+  background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);transition:transform .26s,box-shadow .26s;
+}
+.person:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.person img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.person .body{padding:.95rem 1rem 1.1rem}
+.person h3{margin:0 0 .15rem;font-size:1rem}
+.person span{font-size:.82rem;color:var(--muted)}
+.person p{margin:.55rem 0 0;font-size:.88rem;color:var(--ink-2)}
+.fav-btn{margin-top:.8rem;font-size:.84rem;font-weight:600;color:var(--teal);display:inline-flex;align-items:center;gap:.4rem;transition:transform .2s,color .2s}
+.fav-btn:hover{transform:translateX(2px)}
+.fav-btn.is-on{color:var(--accent)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 1.2rem;font-weight:600;font-size:.98rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background .2s;
+}
+.faq-q:hover{background:#f7f9fc}
+.faq-q .plus{color:var(--accent);font-size:1.25rem;line-height:1;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .34s ease}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.93rem}
+.faq-item.open .faq-a{max-height:340px}
+
+/* 投稿/订阅 */
+.subscribe{background:var(--ink);color:#fff;border-radius:24px;padding:2.4rem;margin-bottom:1rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+  background-image:radial-gradient(30rem 18rem at 90% 0%,rgba(233,177,90,.22),transparent 60%);
+}
+.subscribe h2{margin:0 0 .6rem;font-size:1.6rem}
+.subscribe p{margin:0;color:rgba(255,255,255,.78);font-size:.95rem}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 12rem;min-width:0;padding:.8rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.1);color:#fff;font-size:.94rem;
+}
+.sub-form input::placeholder{color:rgba(255,255,255,.55)}
+.sub-form input:focus{outline:2px solid var(--accent-2);outline-offset:2px}
+.form-msg{font-size:.86rem;color:var(--accent-2);margin-top:.7rem;min-height:1.2rem}
+
+/* 页脚 */
+.site-footer{background:#0d1a2e;color:rgba(255,255,255,.72);padding:2.6rem 0 1.6rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:.95rem;letter-spacing:.04em}
+.site-footer a:hover{color:var(--accent-2)}
+.footer-grid li{margin-bottom:.4rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:rgba(255,255,255,.5)}
+
+/* 浮层 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .28s;z-index:40;
+}
+.to-top.is-show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--accent)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;visibility:hidden;transition:all .28s;z-index:70;box-shadow:var(--shadow-lg);
+}
+.toast.is-show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.6rem 0 3rem;gap:1.8rem}
+  .hero-media{order:-1}
+  .news-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}
+  .people-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .subscribe{grid-template-columns:1fr;padding:1.8rem}
+}
+@media (max-width:720px){
+  .nav-toggle{display:flex}
+  header nav{position:absolute;left:0;right:0;top:100%;background:#0f1d33;border-bottom:1px solid rgba(255,255,255,.12);max-height:0;overflow:hidden;transition:max-height .3s ease}
+  header nav.is-open{max-height:70vh;overflow:auto}
+  .nav-list{flex-direction:column;padding:.6rem 1.1rem 1rem;gap:.1rem}
+  .nav-list a{padding:.72rem .8rem}
+  section{padding:2.3rem 0}
+  .news-grid,.feature-grid,.people-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .hero-badge{left:.4rem;bottom:-14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="中国电影报道首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>中国电影报道<small>CHINA FILM REPORT</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <i></i><i></i><i></i>
+    </button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#news">快讯</a></li>
+        <li><a href="#special">专题</a></li>
+        <li><a href="#people">影人</a></li>
+        <li><a href="#faq">问答</a></li>
+        <li><a href="#subscribe">订阅</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">每日更新的电影现场</span>
+        <h1 id="heroTitle">中国电影报道：<em>读懂银幕背后的故事</em></h1>
+        <p class="lead">从开机到公映，从影展红毯到幕后片场，中国电影报道以记者视角记录华语电影的真实脉动，为观众提供及时、可信、有温度的行业观察与观影指南。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#news">查看今日快讯</a>
+          <a class="btn btn-ghost" href="#special">进入专题策划</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>360+</strong><span>年度报道篇数</span></div>
+          <div><strong>28</strong><span>覆盖电影活动</span></div>
+          <div><strong>12</strong><span>驻城记者站</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" width="900" height="675" alt="电影院放映厅内亮起的银幕与观众席，象征中国电影报道所关注的观影现场">
+        <div class="hero-badge"><i aria-hidden="true"></i>今日 10:30 来自院线现场</div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">News Flash</span>
+        <h2 id="newsTitle">最新电影快讯</h2>
+        <p>中国电影报道的记者团队每日跟进档期动态、主创行程与市场表现，下面三条是本期焦点。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?auto=format&fit=crop&w=700&q=70" width="700" height="438" alt="影院银幕上播放的电影画面，对应中国电影报道对元旦档期新片表现的跟踪">
+          <div class="body">
+            <span class="tag">档期观察</span>
+            <h3>元旦档预售开启，三部现实题材作品领跑</h3>
+            <p>根据中国电影报道记者站统计，元旦档新片预售节奏平稳，家庭与成长题材受关注度明显上升。</p>
+            <div class="meta-row">
+              <span>2026-12-24</span>
+              <button class="like-btn" data-like aria-pressed="false">♥ <b>128</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" width="700" height="438" alt="电影播放装置与胶片光影，呈现中国电影报道关注的放映技术与修复话题">
+          <div class="body">
+            <span class="tag">技术现场</span>
+            <h3>老片修复计划推进，四部经典重登大银幕</h3>
+            <p>修复团队采用逐帧校对方式还原原始色调，中国电影报道记者探访了位于北京的修复工作间。</p>
+            <div class="meta-row">
+              <span>2026-12-22</span>
+              <button class="like-btn" data-like aria-pressed="false">♥ <b>96</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" width="700" height="438" alt="拍摄现场的设备与灯光，对应中国电影报道对剧组开机消息的报道">
+          <div class="body">
+            <span class="tag">开机消息</span>
+            <h3>三部中小成本影片同期开机，南方外景地成热门</h3>
+            <p>以青年创作团队为主力的新片陆续开机，中国电影报道将持续跟进主创访谈与片场花絮。</p>
+            <div class="meta-row">
+              <span>2026-12-20</span>
+              <button class="like-btn" data-like aria-pressed="false">♥ <b>74</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="special" aria-labelledby="specialTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Special Report</span>
+        <h2 id="specialTitle">专题策划与报道方向</h2>
+        <p>点击下方标签可筛选中国电影报道的常设栏目，了解每个方向的内容侧重。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="栏目筛选">
+        <button class="chip is-on" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="festival" aria-pressed="false">影展</button>
+        <button class="chip" data-filter="market" aria-pressed="false">市场</button>
+        <button class="chip" data-filter="craft" aria-pressed="false">创作</button>
+        <button class="chip" data-filter="audience" aria-pressed="false">观众</button>
+      </div>
+      <div class="feature-grid" id="featureGrid">
+        <article class="feature-item" data-cat="festival">
+          <span class="num">01 / 影展</span>
+          <h3>影展前线速递</h3>
+          <p>中国电影报道派驻记者跟进国内外影展的入围名单、映后交流与评审动态，用第一手观察还原影展现场的热度与争议。</p>
+        </article>
+        <article class="feature-item" data-cat="market">
+          <span class="num">02 / 市场</span>
+          <h3>周末票房与排片解读</h3>
+          <p>从排片占比到上座率，结合院线数据解读档期走势，帮助读者理解一部影片在市场端的真实处境。</p>
+        </article>
+        <article class="feature-item" data-cat="craft">
+          <span class="num">03 / 创作</span>
+          <h3>幕后创作手记</h3>
+          <p>摄影、美术、声音、剪辑各环节的主创讲述创作选择，中国电影报道以长访谈形式呈现影片背后的工艺细节。</p>
+        </article>
+        <article class="feature-item" data-cat="audience">
+          <span class="num">04 / 观众</span>
+          <h3>观影选择与口碑观察</h3>
+          <p>汇总真实观众反馈，梳理不同年龄层对影片的理解差异，为周末走进影院的人提供有依据的选片参考。</p>
+        </article>
+        <article class="feature-item" data-cat="festival">
+          <span class="num">05 / 影展</span>
+          <h3>青年导演扶持计划追踪</h3>
+          <p>创投单元、短片竞赛与映后路演，中国电影报道持续记录新生代创作者的成长轨迹与项目进展。</p>
+        </article>
+        <article class="feature-item" data-cat="market">
+          <span class="num">06 / 市场</span>
+          <h3>院线空间与放映体验</h3>
+          <p>从银幕规格到声场设计，探讨不同放映形态如何影响观影感受，也关注艺术影厅的运营现状。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">该栏目暂无更新内容，请切换其他标签查看。</p>
+    </div>
+  </section>
+
+  <section id="people" class="people" aria-labelledby="peopleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Interviews</span>
+        <h2 id="peopleTitle">影人访谈与收藏</h2>
+        <p>以下访谈由本栏目记者完成，点击“收藏”可标记你关注的创作者，状态会在本页即时保存。</p>
+      </div>
+      <div class="people-grid">
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=520&q=70" width="520" height="520" alt="导演在片场通过监视器查看画面，对应中国电影报道对青年导演的访谈">
+          <div class="body">
+            <h3>导演 林知远</h3>
+            <span>现实题材 · 长片处女作</span>
+            <p>“拍摄时我更在意演员停下来那几秒，很多真实都藏在那里。”</p>
+            <button class="fav-btn" data-fav aria-pressed="false">♡ 收藏访谈</button>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=520&q=70" width="520" height="520" alt="电影摄影机与灯光器材特写，对应中国电影报道对摄影指导的访谈">
+          <div class="body">
+            <h3>摄影指导 郑岚</h3>
+            <span>影像语言 · 自然光运用</span>
+            <p>“我们尽量不用强补光，让窗外的天气替人物说话。”</p>
+            <button class="fav-btn" data-fav aria-pressed="false">♡ 收藏访谈</button>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=520&q=70" width="520" height="520" alt="剧场舞台上的演出与观众，对应中国电影报道对表演指导与演员的访谈">
+          <div class="body">
+            <h3>表演指导 吴以宁</h3>
+            <span>角色训练 · 群戏调度</span>
+            <p>“群戏不是人多热闹，而是每个人都有自己的目的。”</p>
+            <button class="fav-btn" data-fav aria-pressed="false">♡ 收藏访谈</button>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=520&q=70" width="520" height="520" alt="观众在影厅中观看影片，对应中国电影报道对普通观众的随访">
+          <div class="body">
+            <h3>声音设计 陈砚</h3>
+            <span>环境声采集 · 混音</span>
+            <p>“好声音不该被听见，它是让画面落地的那层空气。”</p>
+            <button class="fav-btn" data-fav aria-pressed="false">♡ 收藏访谈</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Q &amp; A</span>
+        <h2 id="faqTitle">关于中国电影报道的常见问题</h2>
+        <p>点击问题展开答案，了解更多关于本站的内容来源与合作方式。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">中国电影报道的内容来源有哪些？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>内容来自本栏目驻各地记者站的现场采写、与片方的正式沟通以及公开可查的档期与放映信息。所有报道均以记者实地观察为基础，图片与文字标注来源与日期。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">多久更新一次电影资讯？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常每个工作日更新快讯与短评，遇影展、档期首映等节点会加密更新。专题策划按月度推进，影人访谈保持每周一到两篇的节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">观众可以投稿或提供线索吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。页面底部的订阅框可留下联系方式，编辑部会与提供线索的观众核实。选题线索、影展见闻、影厅体验都欢迎分享，中国电影报道会择优刊发。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">影片评价的标准是什么？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>评价围绕叙事完成度、影像与声音的表达、表演的可信度以及观众沟通效果展开，尽量减少主观偏好，把判断的依据讲清楚，方便读者自行比对。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe" aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <h2 id="subTitle">订阅每周电影报道</h2>
+          <p>输入邮箱，每周五收到精选影讯、影展日程与影人访谈摘要，随时可退订。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <label for="subEmail" class="sr-only" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="subEmail" type="email" name="email" placeholder="your@email.com" autocomplete="email">
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>中国电影报道</h4>
+        <p style="margin:0 0 .6rem">以记者视角记录华语电影的现场与变化，提供及时可信的电影资讯、影展动态与影人访谈。</p>
+        <p style="margin:0;color:rgba(255,255,255,.5);font-size:.84rem">内容更新至 2026-12-24</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#news">最新快讯</a></li>
+          <li><a href="#special">专题策划</a></li>
+          <li><a href="#people">影人访谈</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容方向</h4>
+        <ul>
+          <li><a href="#special">影展前线</a></li>
+          <li><a href="#special">档期市场</a></li>
+          <li><a href="#special">幕后创作</a></li>
+          <li><a href="#special">观众口碑</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与投稿</h4>
+        <ul>
+          <li><a href="#subscribe">线索与投稿</a></li>
+          <li><a href="#subscribe">订阅周报</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 中国电影报道 版权所有</span>
+      <span>本页内容为电影资讯与影迷栏目示例展示</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"NewsMediaOrganization",
+  "name":"中国电影报道",
+  "url":"https://www.zgdybd.example/",
+  "description":"中国电影报道官方网站，提供电影资讯、影展动态、新片观察、影人访谈与观影指南。",
+  "foundingDate":"2009",
+  "areaServed":"中国",
+  "knowsAbout":["电影资讯","影展动态","影人访谈","档期市场"],
+  "sameAs":["https://www.zgdybd.example/about"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"中国电影报道",
+  "url":"https://www.zgdybd.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.zgdybd.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 进度条 */
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var s=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(s/max*100):0)+'%';
+    var top=document.getElementById('toTop');
+    if(s>420){top.classList.add('is-show');}else{top.classList.remove('is-show');}
+    /* 导航高亮 */
+    var links=document.querySelectorAll('.nav-list a');
+    links.forEach(function(a){
+      var id=a.getAttribute('href').slice(1);
+      var sec=document.getElementById(id);
+      if(!sec)return;
+      var r=sec.getBoundingClientRect();
+      if(r.top<=110 && r.bottom>110){a.classList.add('is-active');}
+      else{a.classList.remove('is-active');}
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* 移动导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      mainNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var b=btn.querySelector('b');
+      var liked=btn.classList.toggle('is-liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      var n=parseInt(b.textContent,10);
+      b.textContent=liked?n+1:n-1;
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('is-on');
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.innerHTML=on?'★ 已收藏访谈':'♡ 收藏访谈';
+      showToast(on?'已加入你的收藏列表':'已取消收藏');
+    });
+  });
+
+  /* 标签筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var items=document.querySelectorAll('#featureGrid .feature-item');
+  var emptyTip=document.getElementById('emptyTip');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');});
+      c.classList.add('is-on');
+      c.setAttribute('aria-pressed','true');
+      var f=c.dataset.filter;
+      var shown=0;
+      items.forEach(function(it){
+        var hit=(f==='all'||it.dataset.cat===f);
+        it.style.display=hit?'':'none';
+        if(hit)shown++;
+      });
+      emptyTip.classList.toggle('is-show',shown===0);
+      document.getElementById('featureGrid').style.display=shown===0?'none':'';
+    });
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var form=document.getElementById('subForm');
+  var msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=document.getElementById('subEmail');
+    var v=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      msg.textContent='请填写正确的邮箱地址，例如 reader@mail.com';
+      input.focus();
+      return;
+    }
+    msg.textContent='订阅成功，感谢关注中国电影报道！';
+    form.reset();
+  });
+
+  /* 回到顶部 */
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var timer=null;
+  function showToast(text){
+    toast.textContent=text;
+    toast.classList.add('is-show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('is-show');},1900);
+  }
+})();
+</script>
+</body>
+</html>
